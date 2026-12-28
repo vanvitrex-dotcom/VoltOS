@@ -1,0 +1,22 @@
+name: Build VoltOS ISO
+on:
+  workflow_dispatch:
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack VoltOS
+        run: unzip -o VoltOS-0.1-kit.zip
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Build inside Arch Linux
+        run: |
+          sudo mkdir -p /mnt/voltos
+          docker run --rm --privileged -v /mnt/voltos:/work -v "$PWD/voltos:/src:ro" archlinux:latest bash /src/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VoltOS-0.1-iso
+          path: /mnt/voltos/out/*
+          compression-level: 0
