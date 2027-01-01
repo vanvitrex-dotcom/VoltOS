@@ -50,7 +50,7 @@ small{color:var(--dim);font-size:.9rem}section{padding-block:72px}
 <footer><div class="w">VoltOS is made by vitrexvan. It is an independent project, not affiliated with Arch Linux.</div></footer>
 <script>
 // Put the .iso link between the quotes when it is ready.
-const DOWNLOAD_URL="";
+const DOWNLOAD_URL="https://sourceforge.net/projects/voltos-27/files/VoltOS-0.5.2-x86_64.iso/download";
 document.querySelectorAll('[data-dl]').forEach(a=>{if(DOWNLOAD_URL){a.href=DOWNLOAD_URL;a.target='_blank';a.rel='noopener'}else{a.textContent='Download coming soon';a.setAttribute('aria-disabled','true')}});
 document.querySelectorAll('.looks button').forEach(b=>b.onclick=()=>{const[x,s,r]=b.dataset.v.split(','),st=document.documentElement.style;st.setProperty('--blur',x);st.setProperty('--solid',s);st.setProperty('--round',r);document.querySelectorAll('.looks button').forEach(o=>o.setAttribute('aria-pressed',o===b))});
 (()=>{let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
